@@ -12,7 +12,7 @@
     $whatsappDigits = $whatsappRaw ? preg_replace('/[^0-9]/', '', (string) $whatsappRaw) : null;
     $whatsappLink = $whatsappDigits ? 'https://wa.me/' . $whatsappDigits : null;
     $webApp = rtrim((string) env('APP_URL', ''), '/');
-    $assetBase = asset('Fortuderatelecom');
+    $assetBase = asset('fortuderatelecom');
 
     $networks = [
         'MTN' => [
