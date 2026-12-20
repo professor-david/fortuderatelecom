@@ -5,7 +5,7 @@
 | App                    | Domain                           | Server path                                    |
 | ---------------------- | -------------------------------- | ---------------------------------------------- |
 | Laravel backend        | `Fortuderatelecom.com` (and www) | `/home/fortavdn/public_html`                   |
-| CRA frontend           | `app.Fortuderatelecom.com`       | `/home/fortavdn/app.Fortuderatelecom.com`      |
+| CRA frontend           | `app.fortuderatelecom.com`       | `/home/fortavdn/app.fortuderatelecom.com`      |
 | Git clone (not public) | —                                | `/home/fortavdn/repositories/Fortuderatelecom` |
 
 Repo: `git@github.com:professor-david/fortuderatelecom.git`
@@ -14,7 +14,7 @@ Branch: `main`
 Deploy is driven by `.cpanel.yml` → `scripts/cpanel-deploy.sh`:
 
 - `backend/` → `public_html` (server `.env` is never overwritten)
-- `cra_TS/build/` → `app.Fortuderatelecom.com`
+- `cra_TS/build/` → `app.fortuderatelecom.com`
 
 ---
 
@@ -111,7 +111,7 @@ You should see something like: `Hi professor-david/Fortuderatelecom! You've succ
 ```bash
 cat > ~/Fortuderatelecom-deploy.env <<'EOF'
 Fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
-Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.Fortuderatelecom.com
+Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
 # Fortuderatelecom_BUILD_FRONTEND=1
 EOF
 ```
@@ -128,11 +128,11 @@ In cPanel Terminal:
 
 ```bash
 mkdir -p ~/public_html
-mkdir -p ~/app.Fortuderatelecom.com
+mkdir -p ~/app.fortuderatelecom.com
 mkdir -p ~/repositories
 ```
 
-In **cPanel → Domains**, point `Fortuderatelecom.com`'s document root to `/home/fortavdn/public_html/public` (Laravel's web root, not the project root). Point `app.Fortuderatelecom.com`'s document root to `/home/fortavdn/app.Fortuderatelecom.com`.
+In **cPanel → Domains**, point `fortuderatelecom.com`'s document root to `/home/fortavdn/public_html/public` (Laravel's web root, not the project root). Point `app.fortuderatelecom.com`'s document root to `/home/fortavdn/app.fortuderatelecom.com`.
 
 ### 2. Clone via cPanel UI (recommended)
 
@@ -154,7 +154,7 @@ Do **not** clone into `public_html`. Clone into `repositories/Fortuderatelecom`,
 
 ```bash
 cd ~/repositories
-git clone -b main git@github.com:professor-david/Fortuderatelecom.git Fortuderatelecom
+git clone -b main git@github.com:professor-david/fortuderatelecom.git Fortuderatelecom
 cd ~/repositories/Fortuderatelecom
 git status
 ls -la .cpanel.yml scripts/cpanel-deploy.sh
@@ -209,9 +209,9 @@ Expected log lines:
 
 ```text
 ==> Backend:  /home/fortavdn/public_html
-==> Frontend: /home/fortavdn/app.Fortuderatelecom.com
+==> Frontend: /home/fortavdn/app.fortuderatelecom.com
 ==> Syncing backend (preserving server .env)...
-==> Syncing frontend build → /home/fortavdn/app.Fortuderatelecom.com
+==> Syncing frontend build → /home/fortavdn/app.fortuderatelecom.com
 ==> Deploy finished.
 ```
 
@@ -241,7 +241,7 @@ php artisan view:clear
 
 - [ ] Deploy key on GitHub + `~/.ssh/Fortuderatelecom_deploy`
 - [ ] Clone at `~/repositories/Fortuderatelecom`
-- [ ] `app.Fortuderatelecom.com` docroot = `~/app.Fortuderatelecom.com`
+- [ ] `app.fortuderatelecom.com` docroot = `~/app.fortuderatelecom.com`
 - [ ] `~/public_html/.env` present
 - [ ] `vendor/` installed once
 
@@ -249,7 +249,7 @@ php artisan view:clear
 
 - [ ] Update from Remote + Deploy HEAD
       **or** `git reset --hard origin/main && bash scripts/cpanel-deploy.sh`
-- [ ] Open `https://app.Fortuderatelecom.com` and `https://Fortuderatelecom.com` and smoke-test
+- [ ] Open `https://app.fortuderatelecom.com` and `https://fortuderatelecom.com` and smoke-test
 
 ---
 
@@ -259,7 +259,7 @@ php artisan view:clear
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Permission denied (publickey)` on pull | Redeploy key: check `ssh -T git@github.com`, GitHub Deploy keys, `~/.ssh/config`                                                                           |
 | Deploy says dirty working tree          | `cd ~/repositories/Fortuderatelecom && git status` then `git reset --hard origin/main` and deploy again                                                    |
-| Frontend 404 / blank                    | Confirm `cra_TS/build/` was committed/pushed; check `~/app.Fortuderatelecom.com/index.html` exists; SPA `.htaccess` is created by deploy script if missing |
+| Frontend 404 / blank                    | Confirm `cra_TS/build/` was committed/pushed; check `~/app.fortuderatelecom.com/index.html` exists; SPA `.htaccess` is created by deploy script if missing |
 | Backend 500 after deploy                | Check `~/public_html/.env`, `storage/` + `bootstrap/cache` writable, `php artisan` clear commands above                                                    |
 | Old AyoPay assets                       | They were removed; live assets for the blade homepage are under `public/Fortuderatelecom/`                                                                 |
 
@@ -271,7 +271,7 @@ php artisan view:clear
 SSH user:     fortavdn
 Home:         /home/fortavdn
 Backend:      /home/fortavdn/public_html
-Frontend:     /home/fortavdn/app.Fortuderatelecom.com
+Frontend:     /home/fortavdn/app.fortuderatelecom.com
 Git clone:    /home/fortavdn/repositories/Fortuderatelecom
 Deploy env:   /home/fortavdn/Fortuderatelecom-deploy.env
 Deploy key:   /home/fortavdn/.ssh/Fortuderatelecom_deploy

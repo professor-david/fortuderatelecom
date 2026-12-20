@@ -4,7 +4,7 @@
 #
 # Override paths if needed (create ~/Fortuderatelecom-deploy.env on the server):
 #   Fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
-#   Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.Fortuderatelecom.com
+#   Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
 #   Fortuderatelecom_BUILD_FRONTEND=1   # set to 1 if Node.js is available on the server
 
 set -euo pipefail
@@ -20,7 +20,7 @@ if [[ -f "${CPANEL_HOME}/Fortuderatelecom-deploy.env" ]]; then
 fi
 
 BACKEND_PATH="${Fortuderatelecom_BACKEND_PATH:-${CPANEL_HOME}/public_html}"
-FRONTEND_PATH="${Fortuderatelecom_FRONTEND_PATH:-${CPANEL_HOME}/app.Fortuderatelecom.com}"
+FRONTEND_PATH="${Fortuderatelecom_FRONTEND_PATH:-${CPANEL_HOME}/app.fortuderatelecom.com}"
 BUILD_FRONTEND="${Fortuderatelecom_BUILD_FRONTEND:-0}"
 
 echo "==> Repo:     ${REPO_ROOT}"
@@ -77,7 +77,7 @@ if [[ -f "${BACKEND_PATH}/artisan" ]] && command -v php >/dev/null 2>&1; then
   )
 fi
 
-# ---------- Frontend (CRA) → app.Fortuderatelecom.com ----------
+# ---------- Frontend (CRA) → app.fortuderatelecom.com ----------
 FRONTEND_SRC="${REPO_ROOT}/cra_TS"
 FRONTEND_BUILD="${FRONTEND_SRC}/build"
 
