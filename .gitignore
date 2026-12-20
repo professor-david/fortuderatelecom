@@ -1,0 +1,20 @@
+# Local secrets and environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies
+**/node_modules/
+backend/vendor/
+
+# Runtime uploads and database backups
+backend/database/backups/
+backend/public/profile_image/
+backend/public/receipts/
+backend/public/upload/
+
+# Local machine files
+.DS_Store

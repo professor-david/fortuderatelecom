@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "V5V59548VX.com.mavislab.rumadata",
+        "paths": [
+          "*",
+          "/auth/register/*",
+          "/register/*",
+          "/register"
+        ]
+      }
+    ]
+  }
+}
