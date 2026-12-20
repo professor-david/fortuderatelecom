@@ -182,7 +182,7 @@ export default function RechargeCardReceiptPage() {
           <!DOCTYPE html>
           <html>
             <head>
-              <title>Recharge Card Receipt - ${general?.app_name || 'Fortuderatelecom'}</title>
+              <title>Recharge Card Receipt - ${general?.app_name || 'fortuderatelecom'}</title>
               <style>
                 body {
                   font-family: Arial, sans-serif;
@@ -258,7 +258,7 @@ export default function RechargeCardReceiptPage() {
     );
   }
 
-  const appName = general?.app_name || 'Fortuderatelecom';
+  const appName = general?.app_name || 'fortuderatelecom';
 
   return (
     <>

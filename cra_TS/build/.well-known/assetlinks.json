@@ -2,7 +2,7 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "com.mavislab.Fortuderatelecom",
+    "package_name": "com.mavislab.fortuderatelecom",
     "sha256_cert_fingerprints": [
       "3D:21:BE:28:62:4D:3C:78:00:AD:A1:7D:CA:CC:19:B5:6F:0E:45:2C:EB:5E:12:87:F6:2B:7A:C5:53:F7:99:23"
     ]

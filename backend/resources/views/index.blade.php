@@ -2,7 +2,7 @@
 <html lang="en">
 @php
     $general = DB::table('general')->first();
-    $appName = $general->app_name ?? env('APP_NAME', 'Fortuderatelecom');
+    $appName = $general->app_name ?? env('APP_NAME', 'fortuderatelecom');
     $appEmail = $general->app_email ?? null;
     $appPhone = $general->app_phone ?? null;
     $facebook = $general->facebook ?? null;

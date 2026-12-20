@@ -299,8 +299,8 @@ export const DEMO_BULK_SMS_TRANSACTIONS: BulkSmsTransaction[] = [
   {
     id: 9501,
     username: 'adebayo_ok',
-    sender_name: 'Fortuderatelecom',
-    message: 'Your data purchase was successful. Thank you for using Fortuderatelecom.',
+    sender_name: 'fortuderatelecom',
+    message: 'Your data purchase was successful. Thank you for using fortuderatelecom.',
     numbers: '08031234567,08021239876',
     correct_number: '08031234567,08021239876',
     wrong_number: '',

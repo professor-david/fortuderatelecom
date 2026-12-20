@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import homepageApi, { GeneralSettings } from '../services/user/homepage';
 import { useSettings } from '../hooks/useSettings';
 
-// Fortuderatelecom brand: Lime #CDDC39, Navy #2C456D
+// fortuderatelecom brand: Lime #CDDC39, Navy #2C456D
 const C = {
   navy: '#2C456D',
   blue: '#2C456D',
@@ -138,7 +138,7 @@ const TESTIMONIALS = [
 
 const FAQS = [
   {
-    q: 'What services can I buy on Fortuderatelecom?',
+    q: 'What services can I buy on fortuderatelecom?',
     a: 'You can buy data and airtime for all major networks, pay electricity bills, renew DStv/GOtv/StarTimes, purchase exam pins, and convert airtime to cash — all from one wallet.',
   },
   {
@@ -170,7 +170,7 @@ export default function HomePage() {
   const [activeNav, setActiveNav] = useState('home');
   const [authMenuOpen, setAuthMenuOpen] = useState(false);
 
-  const appName = general?.app_name || settingsGeneral?.app_name || 'Fortuderatelecom';
+  const appName = general?.app_name || settingsGeneral?.app_name || 'fortuderatelecom';
   const appEmail = general?.app_email || settingsGeneral?.app_email || '';
   const appPhone = general?.app_phone || settingsGeneral?.app_phone || '';
   const facebook = general?.facebook || settingsGeneral?.facebook || '';

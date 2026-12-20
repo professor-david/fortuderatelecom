@@ -1,6 +1,6 @@
 {
-    "name": "Fortuderatelecom",
-    "short_name": "Fortuderatelecom",
+    "name": "fortuderatelecom",
+    "short_name": "fortuderatelecom",
     "display": "standalone",
     "start_url": "/",
     "theme_color": "#CDDC39",

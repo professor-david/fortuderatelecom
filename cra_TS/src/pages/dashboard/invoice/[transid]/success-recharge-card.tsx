@@ -74,7 +74,7 @@ export default function SuccessRechargeCardPage() {
     loadTransaction();
   }, [transid]);
 
-  const appName = general?.app_name || 'Fortuderatelecom';
+  const appName = general?.app_name || 'fortuderatelecom';
 
   const pdfDocument = useMemo(() => {
     if (!transaction || cardMap.length === 0) return undefined;

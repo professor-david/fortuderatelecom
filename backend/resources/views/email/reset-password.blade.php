@@ -24,7 +24,7 @@
                     <tr>
                         <td style="text-align:center;">
                           <a href="{{ env('APP_URL') }}" title="logo" target="_blank">
-                            <img width="60" src="{{ env('APP_URL') }}/Fortuderatelecom/logo/android-chrome-192x192.png" title="logo" alt="logo">
+                            <img width="60" src="{{ env('APP_URL') }}/fortuderatelecom/logo/android-chrome-192x192.png" title="logo" alt="logo">
                           </a>
                         </td>
                     </tr>

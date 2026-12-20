@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Deploy Fortuderatelecom from the cPanel Git clone into live document roots.
+# Deploy fortuderatelecom from the cPanel Git clone into live document roots.
 # Triggered by .cpanel.yml when you click "Deploy HEAD Commit" in cPanel.
 #
-# Override paths if needed (create ~/Fortuderatelecom-deploy.env on the server):
-#   Fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
-#   Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
-#   Fortuderatelecom_BUILD_FRONTEND=1   # set to 1 if Node.js is available on the server
+# Override paths if needed (create ~/fortuderatelecom-deploy.env on the server):
+#   fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
+#   fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
+#   fortuderatelecom_BUILD_FRONTEND=1   # set to 1 if Node.js is available on the server
 
 set -euo pipefail
 
@@ -14,14 +14,14 @@ CPUSER="${USER:-$(whoami)}"
 CPANEL_HOME="${HOME:-/home/${CPUSER}}"
 
 # Optional server-side overrides
-if [[ -f "${CPANEL_HOME}/Fortuderatelecom-deploy.env" ]]; then
+if [[ -f "${CPANEL_HOME}/fortuderatelecom-deploy.env" ]]; then
   # shellcheck disable=SC1090
-  source "${CPANEL_HOME}/Fortuderatelecom-deploy.env"
+  source "${CPANEL_HOME}/fortuderatelecom-deploy.env"
 fi
 
-BACKEND_PATH="${Fortuderatelecom_BACKEND_PATH:-${CPANEL_HOME}/public_html}"
-FRONTEND_PATH="${Fortuderatelecom_FRONTEND_PATH:-${CPANEL_HOME}/app.fortuderatelecom.com}"
-BUILD_FRONTEND="${Fortuderatelecom_BUILD_FRONTEND:-0}"
+BACKEND_PATH="${fortuderatelecom_BACKEND_PATH:-${CPANEL_HOME}/public_html}"
+FRONTEND_PATH="${fortuderatelecom_FRONTEND_PATH:-${CPANEL_HOME}/app.fortuderatelecom.com}"
+BUILD_FRONTEND="${fortuderatelecom_BUILD_FRONTEND:-0}"
 
 echo "==> Repo:     ${REPO_ROOT}"
 echo "==> Backend:  ${BACKEND_PATH}"
@@ -89,7 +89,7 @@ if [[ "${BUILD_FRONTEND}" == "1" ]]; then
       npm ci --legacy-peer-deps
       npm run build
     else
-      echo "!! npm not found — skip build. Set Fortuderatelecom_BUILD_FRONTEND=0 and push a local build."
+      echo "!! npm not found — skip build. Set fortuderatelecom_BUILD_FRONTEND=0 and push a local build."
       exit 1
     fi
   )

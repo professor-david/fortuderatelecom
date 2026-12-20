@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const DELETE_REQUEST_TO = 'delete@Fortuderatelecom.com';
-const DELETE_REQUEST_FROM = 'noreply@Fortuderatelecom.com';
+const DELETE_REQUEST_TO = 'delete@fortuderatelecom.com';
+const DELETE_REQUEST_FROM = 'noreply@fortuderatelecom.com';
 
 $sent = false;
 $error = '';
@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Please enter a valid email address.';
         } else {
             $typeLabel = $requestType === 'account' ? 'ACCOUNT DELETE' : 'DATA DELETE';
-            $subject = "Fortuderatelecom {$typeLabel} — {$username}";
+            $subject = "fortuderatelecom {$typeLabel} — {$username}";
             $body = implode("\n", [
-                'Fortuderatelecom deletion request',
+                'fortuderatelecom deletion request',
                 '========================',
                 '',
                 'Request type: ' . $typeLabel,
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             $headers = [
-                'From: Fortuderatelecom Deletion <' . DELETE_REQUEST_FROM . '>',
+                'From: fortuderatelecom Deletion <' . DELETE_REQUEST_FROM . '>',
                 'Reply-To: ' . $email,
                 'Content-Type: text/plain; charset=UTF-8',
                 'X-Mailer: PHP/' . PHP_VERSION,
@@ -64,8 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Submit an Fortuderatelecom account or data deletion request.">
-    <title>Delete my data — Fortuderatelecom</title>
+    <meta name="description" content="Submit an fortuderatelecom account or data deletion request.">
+    <title>Delete my data — fortuderatelecom</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -446,7 +446,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="shell">
         <div class="logo">
-            <span>Fortuderatelecom</span>
+            <span>fortuderatelecom</span>
             <small>Account &amp; data deletion</small>
         </div>
 
@@ -495,7 +495,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <p class="sub">Choose the type of request. You can change this on the next screen.</p>
                         <button type="button" class="choice" data-type="account">
                             <strong>Delete my account</strong>
-                            <span>Permanently close your Fortuderatelecom account and remove access to the app and wallet.</span>
+                            <span>Permanently close your fortuderatelecom account and remove access to the app and wallet.</span>
                         </button>
                         <button type="button" class="choice" data-type="data">
                             <strong>Delete my data only</strong>
@@ -506,7 +506,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <!-- Step 2 -->
                     <div class="panel" data-step="1">
                         <h1>Your details</h1>
-                        <p class="sub">Use the same email registered on your Fortuderatelecom account.</p>
+                        <p class="sub">Use the same email registered on your fortuderatelecom account.</p>
                         <label class="field">
                             <span>Username</span>
                             <input type="text" name="username" id="username" required autocomplete="username" maxlength="120"
@@ -521,7 +521,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <span>TransID</span>
                             <input type="text" name="transid" id="transid" required maxlength="64"
                                    value="<?= htmlspecialchars($_POST['transid'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                            <p class="hint">Found in your Fortuderatelecom profile or app settings.</p>
+                            <p class="hint">Found in your fortuderatelecom profile or app settings.</p>
                         </label>
                         <label class="field">
                             <span>Reason (optional)</span>
@@ -550,7 +550,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <p class="foot">
             <a href="../index.php">Privacy policy</a>
-            · <a href="mailto:support@Fortuderatelecom.com.ng">Support</a>
+            · <a href="mailto:support@fortuderatelecom.com.ng">Support</a>
         </p>
     </div>
 

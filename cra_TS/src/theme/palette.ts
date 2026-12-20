@@ -33,7 +33,7 @@ const GREY = {
   900: '#1A1A1A',
 };
 
-// Fortuderatelecom brand: Navy #2C456D primary, Lime #CDDC39 secondary
+// fortuderatelecom brand: Navy #2C456D primary, Lime #CDDC39 secondary
 const PRIMARY = {
   lighter: '#DDE4EC',
   light: '#5A7598',

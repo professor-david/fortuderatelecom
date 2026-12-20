@@ -444,7 +444,7 @@ export default function InvoicePage() {
 
     return (
       <ReceiptPDF
-        appName={general?.app_name || 'Fortuderatelecom'}
+        appName={general?.app_name || 'fortuderatelecom'}
         title={invoiceTitle}
         amount={formatCurrency(amountValue)}
         transid={transaction.transid}
@@ -1058,7 +1058,7 @@ export default function InvoicePage() {
                     py: 3,
                   }}
                 >
-                  {(general?.app_name || 'Fortuderatelecom').toUpperCase()}
+                  {(general?.app_name || 'fortuderatelecom').toUpperCase()}
                 </Typography>
               ))}
             </Box>
@@ -1544,7 +1544,7 @@ export default function InvoicePage() {
                       py: 2.5,
                     }}
                   >
-                    {(general?.app_name || 'Fortuderatelecom').toUpperCase()}
+                    {(general?.app_name || 'fortuderatelecom').toUpperCase()}
                   </Typography>
                 ))}
               </Box>
@@ -1627,7 +1627,7 @@ export default function InvoicePage() {
                     OFFICIAL
                   </Typography>
                   <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 1, mt: 0.25 }}>
-                    {(general?.app_name || 'Fortuderatelecom').toUpperCase().slice(0, 10)}
+                    {(general?.app_name || 'fortuderatelecom').toUpperCase().slice(0, 10)}
                   </Typography>
                   <Box
                     sx={{

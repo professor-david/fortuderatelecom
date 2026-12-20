@@ -102,7 +102,7 @@ export default function GenerateReceiptPage() {
 
     return (
       <ReceiptPDF
-        appName={general?.app_name || 'Fortuderatelecom'}
+        appName={general?.app_name || 'fortuderatelecom'}
         title={`${typeLabel} Receipt`}
         amount={receiptService.formatAmount(transaction.amount)}
         transid={transaction.transid}

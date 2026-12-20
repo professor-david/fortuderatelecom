@@ -20,7 +20,7 @@ export default function Login() {
     <LoginLayout>
       <Box sx={{ mb: 3, textAlign: 'center' }}>
         <Typography variant="h4" gutterBottom sx={{ fontWeight: 700 }}>
-          {`Sign In to ${general?.app_name || 'Fortuderatelecom'}`}
+          {`Sign In to ${general?.app_name || 'fortuderatelecom'}`}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Log into your account to continue with the experience.

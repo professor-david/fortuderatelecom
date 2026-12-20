@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkFortuderatelecom=self.webpackChunkFortuderatelecom||[]).push([[4099],{14099:(e,t,u)=>{u.r(t),u.d(t,{default:()=>c});const c=u(64865).z}}]);

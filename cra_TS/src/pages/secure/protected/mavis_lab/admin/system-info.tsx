@@ -513,7 +513,7 @@ export default function SystemInfoPage() {
                   label="App Name"
                   value={appForm.app_name}
                   onChange={(e) => handleAppFormChange('app_name', e.target.value)}
-                  placeholder="e.g. Fortuderatelecom Android"
+                  placeholder="e.g. fortuderatelecom Android"
                   disabled={appSubmitting}
                 />
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

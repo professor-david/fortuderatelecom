@@ -1,10 +1,10 @@
-# Fortuderatelecom deploy (local Git → GitHub → cPanel)
+# fortuderatelecom deploy (local Git → GitHub → cPanel)
 
 ## Live layout
 
 | App                    | Domain                           | Server path                                    |
 | ---------------------- | -------------------------------- | ---------------------------------------------- |
-| Laravel backend        | `Fortuderatelecom.com` (and www) | `/home/fortavdn/public_html`                   |
+| Laravel backend        | `fortuderatelecom.com` (and www) | `/home/fortavdn/public_html`                   |
 | CRA frontend           | `app.fortuderatelecom.com`       | `/home/fortavdn/app.fortuderatelecom.com`      |
 | Git clone (not public) | —                                | `/home/fortavdn/repositories/fortuderatelecom` |
 
@@ -25,7 +25,7 @@ The Laravel project is copied to `/home/fortavdn/public_html`. Its web document 
 ### 1. Build the frontend (required every release that changes CRA)
 
 ```bash
-cd /Users/professor/Documents/CLIENTS/Fortuderatelecom/cra_TS
+cd /Users/professor/Documents/CLIENTS/fortuderatelecom/cra_TS
 npm ci --legacy-peer-deps
 npm run build
 ```
@@ -35,7 +35,7 @@ npm run build
 ### 2. Commit and push to GitHub
 
 ```bash
-cd /Users/professor/Documents/CLIENTS/Fortuderatelecom
+cd /Users/professor/Documents/CLIENTS/fortuderatelecom
 git status
 git add -A
 git status   # confirm .env files are NOT staged
@@ -48,7 +48,7 @@ git push -u origin main
 Remote:
 
 ```text
-origin  https://github.com/professor-david/Fortuderatelecom.git
+origin  https://github.com/professor-david/fortuderatelecom.git
 ```
 
 Never commit:
@@ -70,13 +70,13 @@ cPanel must pull the private GitHub repo. Use a **read-only deploy key**.
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 
-ssh-keygen -t ed25519 -C "Fortuderatelecom-cpanel-deploy" -f ~/.ssh/Fortuderatelecom_deploy -N ""
+ssh-keygen -t ed25519 -C "fortuderatelecom-cpanel-deploy" -f ~/.ssh/fortuderatelecom_deploy -N ""
 
 # show the PUBLIC key (this goes to GitHub)
-cat ~/.ssh/Fortuderatelecom_deploy.pub
+cat ~/.ssh/fortuderatelecom_deploy.pub
 ```
 
-Copy the full `ssh-ed25519 AAAA... Fortuderatelecom-cpanel-deploy` line.
+Copy the full `ssh-ed25519 AAAA... fortuderatelecom-cpanel-deploy` line.
 
 ### 2. Tell SSH to use that key for GitHub
 
@@ -85,40 +85,40 @@ cat >> ~/.ssh/config <<'EOF'
 Host github.com
   HostName github.com
   User git
-  IdentityFile ~/.ssh/Fortuderatelecom_deploy
+  IdentityFile ~/.ssh/fortuderatelecom_deploy
   IdentitiesOnly yes
 EOF
 
-chmod 600 ~/.ssh/config ~/.ssh/Fortuderatelecom_deploy
-chmod 644 ~/.ssh/Fortuderatelecom_deploy.pub
+chmod 600 ~/.ssh/config ~/.ssh/fortuderatelecom_deploy
+chmod 644 ~/.ssh/fortuderatelecom_deploy.pub
 
 # first connect (accept host key)
 ssh -T git@github.com
 ```
 
-You should see something like: `Hi professor-david/Fortuderatelecom! You've successfully authenticated...`
+You should see something like: `Hi professor-david/fortuderatelecom! You've successfully authenticated...`
 (or a generic GitHub success message). That is normal.
 
 ### 3. Add the key on GitHub
 
-1. Open `https://github.com/professor-david/Fortuderatelecom`
+1. Open `https://github.com/professor-david/fortuderatelecom`
 2. **Settings → Deploy keys → Add deploy key**
 3. Title: `cPanel fortavdn`
-4. Key: paste `~/.ssh/Fortuderatelecom_deploy.pub`
+4. Key: paste `~/.ssh/fortuderatelecom_deploy.pub`
 5. Leave **Allow write access** unchecked (read-only is enough)
 6. Save
 
 ### 4. Optional path overrides on the server
 
 ```bash
-cat > ~/Fortuderatelecom-deploy.env <<'EOF'
-Fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
-Fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
-# Fortuderatelecom_BUILD_FRONTEND=1
+cat > ~/fortuderatelecom-deploy.env <<'EOF'
+fortuderatelecom_BACKEND_PATH=/home/fortavdn/public_html
+fortuderatelecom_FRONTEND_PATH=/home/fortavdn/app.fortuderatelecom.com
+# fortuderatelecom_BUILD_FRONTEND=1
 EOF
 ```
 
-Only set `Fortuderatelecom_BUILD_FRONTEND=1` if Node/npm exists on the account. Prefer pushing a local `cra_TS/build/`.
+Only set `fortuderatelecom_BUILD_FRONTEND=1` if Node/npm exists on the account. Prefer pushing a local `cra_TS/build/`.
 
 ---
 
@@ -187,7 +187,7 @@ composer install --no-dev --optimize-autoloader --no-interaction
 ### Option 1 — cPanel UI
 
 1. Push `main` from your laptop (Part A)
-2. cPanel → **Git Version Control** → Manage `Fortuderatelecom`
+2. cPanel → **Git Version Control** → Manage `fortuderatelecom`
 3. **Pull or Deploy**:
    - **Update from Remote**
    - **Deploy HEAD Commit**
@@ -241,7 +241,7 @@ php artisan view:clear
 
 **Server (first time)**
 
-- [ ] Deploy key on GitHub + `~/.ssh/Fortuderatelecom_deploy`
+- [ ] Deploy key on GitHub + `~/.ssh/fortuderatelecom_deploy`
 - [ ] Clone at `~/repositories/fortuderatelecom`
 - [ ] `app.fortuderatelecom.com` docroot = `~/app.fortuderatelecom.com`
 - [ ] `~/public_html/.env` present
@@ -263,7 +263,7 @@ php artisan view:clear
 | Deploy says dirty working tree          | `cd ~/repositories/fortuderatelecom && git status` then `git reset --hard origin/main` and deploy again                                                    |
 | Frontend 404 / blank                    | Confirm `cra_TS/build/` was committed/pushed; check `~/app.fortuderatelecom.com/index.html` exists; SPA `.htaccess` is created by deploy script if missing |
 | Backend 500 after deploy                | Check `~/public_html/.env`, `storage/` + `bootstrap/cache` writable, `php artisan` clear commands above                                                    |
-| Old AyoPay assets                       | They were removed; live assets for the blade homepage are under `public/Fortuderatelecom/`                                                                 |
+| Old AyoPay assets                       | They were removed; live assets for the blade homepage are under `public/fortuderatelecom/`                                                                 |
 
 ---
 
@@ -275,7 +275,7 @@ Home:         /home/fortavdn
 Backend:      /home/fortavdn/public_html
 Frontend:     /home/fortavdn/app.fortuderatelecom.com
 Git clone:    /home/fortavdn/repositories/fortuderatelecom
-Deploy env:   /home/fortavdn/Fortuderatelecom-deploy.env
-Deploy key:   /home/fortavdn/.ssh/Fortuderatelecom_deploy
+Deploy env:   /home/fortavdn/fortuderatelecom-deploy.env
+Deploy key:   /home/fortavdn/.ssh/fortuderatelecom_deploy
 GitHub:       git@github.com:professor-david/fortuderatelecom.git
 ```

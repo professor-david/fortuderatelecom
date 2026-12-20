@@ -32,7 +32,7 @@ export default function BankingInviteFriends({
   const { enqueueSnackbar } = useSnackbar();
 
   const commission = useMemo(() => String(price || '1%').replace(/\s+/g, ''), [price]);
-  const appName = general?.app_name || 'Fortuderatelecom';
+  const appName = general?.app_name || 'fortuderatelecom';
 
   const resolvedDescription =
     description ||

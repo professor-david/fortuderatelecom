@@ -15,7 +15,7 @@ import { useSettings } from '../hooks/useSettings';
 
 export default function PrivacyPolicyPage() {
   const { general } = useSettings();
-  const appName = general?.app_name || 'Fortuderatelecom';
+  const appName = general?.app_name || 'fortuderatelecom';
 
   return (
     <>

@@ -54,7 +54,7 @@ type SettingsProviderProps = {
 };
 
 export function SettingsProvider({ children }: SettingsProviderProps) {
-  const [settings, setSettings] = useLocalStorage('settings-Fortuderatelecom', defaultSettings);
+  const [settings, setSettings] = useLocalStorage('settings-fortuderatelecom', defaultSettings);
 
   const storageAvailable = localStorageAvailable();
 

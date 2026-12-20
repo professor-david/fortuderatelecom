@@ -1,8 +1,8 @@
 {
-  "name": "Fortuderatelecom",
-  "author": "Fortuderatelecom",
+  "name": "fortuderatelecom",
+  "author": "fortuderatelecom",
   "version": "4.1.0",
-  "description": "Fortuderatelecom Web App",
+  "description": "fortuderatelecom Web App",
   "private": true,
   "scripts": {
     "start": "craco start",

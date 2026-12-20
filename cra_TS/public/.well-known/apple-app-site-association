@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "V5V59548VX.com.mavislab.Fortuderatelecom",
+        "appID": "V5V59548VX.com.mavislab.fortuderatelecom",
         "paths": [
           "*",
           "/auth/register/*",
